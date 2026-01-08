@@ -39,7 +39,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(_ => _.User_ValidTo);
 
-        builder.Property(_ => _.UpdatedAt);
+        builder.Property(_ => _.User_UpdatedAt);
 
         builder.HasIndex(_ => _.User_NationalId)
                .IsUnique()

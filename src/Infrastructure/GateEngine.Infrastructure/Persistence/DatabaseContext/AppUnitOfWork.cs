@@ -1,10 +1,11 @@
 ﻿using GateEngine.Share.Interfaces;
+using Microsoft.EntityFrameworkCore.Storage;
 
 namespace GateEngine.Infrastructure.Persistence.DatabaseContext;
 public class AppUnitOfWork : IUnitOfWork
 {
-
     private readonly AppDbContext _context;
+    private IDbContextTransaction? _transaction;
 
     public AppUnitOfWork(AppDbContext context)
     {
@@ -13,13 +14,20 @@ public class AppUnitOfWork : IUnitOfWork
 
     public async Task Begin()
     {
-        await _context.Database.BeginTransactionAsync();
+        _transaction = await _context.Database.BeginTransactionAsync();
     }
 
     public async Task Commit()
     {
-        await _context.Database.CommitTransactionAsync();
         await _context.SaveChangesAsync();
+        if (_transaction != null)
+            await _transaction.CommitAsync();
+    }
+
+    public async Task RollBack()
+    {
+        if (_transaction != null)
+            await _transaction.RollbackAsync();
     }
 
     public async Task Complete()
@@ -27,8 +35,4 @@ public class AppUnitOfWork : IUnitOfWork
         await _context.SaveChangesAsync();
     }
 
-    public async Task RoleBack()
-    {
-        await _context.Database.RollbackTransactionAsync();
-    }
 }

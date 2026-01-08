@@ -20,4 +20,10 @@ public class CategoriesController : ControllerBase
     {
         return await _categoryService.Add(dto);
     }
+
+    [HttpGet("all")]
+    public async Task<List<GetAllCategoriesDto>> GetAllCategories()
+    {
+        return await _categoryService.GetAll();
+    }
 }
