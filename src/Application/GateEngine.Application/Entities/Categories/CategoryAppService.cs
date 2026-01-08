@@ -36,4 +36,9 @@ public class CategoryAppService : ICategoryService
         await _unitOfWork.Complete();
         return category.Category_Id;
     }
+
+    public async Task<List<GetAllCategoriesDto>> GetAll()
+    {
+        return await _repository.GetAll();
+    }
 }

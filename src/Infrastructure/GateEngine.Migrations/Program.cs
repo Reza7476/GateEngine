@@ -15,7 +15,7 @@ public static class Program
 
         var runner = CreateRunner(connectionString);
         runner.MigrateUp();
-        //runner.MigrateDown(202601052254);
+        //runner.MigrateDown(202601061533);
 
     }
 
