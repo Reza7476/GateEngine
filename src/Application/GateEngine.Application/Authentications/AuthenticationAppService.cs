@@ -46,9 +46,7 @@ public class AuthenticationAppService : IAuthenticationService
             
             user.User_LoginFailedCount++;
 
-            if (user.User_LoginFailedCount >= 
-                
-                )
+            if (user.User_LoginFailedCount >= 10)
             {
                 user.User_LockUntil = _dateTimeService.Now.AddMinutes(10);
             }
