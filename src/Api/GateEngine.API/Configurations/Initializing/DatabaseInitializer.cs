@@ -1,6 +1,4 @@
-﻿using GateEngine.Application.Entities.Users.Contracts;
-using GateEngine.Application.Entities.Users.Contracts.Dtos;
-using GateEngine.Application.UseCases.Contracts.Dtos;
+﻿using GateEngine.Application.UseCases.Contracts.Dtos;
 using GateEngine.Application.UseCases.Users.Contracts;
 
 namespace GateEngine.API.Configurations.Initializing;

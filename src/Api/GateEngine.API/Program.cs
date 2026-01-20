@@ -2,6 +2,7 @@ using GateEngine.API.Configurations.AutofacSettings;
 using GateEngine.API.Configurations.ConnectionStrings;
 using GateEngine.API.Configurations.HandlerExceptions;
 using GateEngine.API.Configurations.Initializing;
+using GateEngine.API.Configurations.JWT;
 using GateEngine.API.Configurations.SwaggerSettings;
 using GateEngine.Infrastructure.Persistence.DatabaseContext;
 using Microsoft.EntityFrameworkCore;
@@ -25,6 +26,8 @@ builder.Services.AddEndpointsApiExplorer();
 
 builder.Services.AddSwaggerConfigurationGen();
 
+builder.Services.AddJwtAuthentication(builder.Configuration,builder.Environment);
+
 var app = builder.Build();
 
 await DatabaseInitializer.InitializeAsync(app.Services);
@@ -37,6 +40,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

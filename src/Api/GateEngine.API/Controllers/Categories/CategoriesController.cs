@@ -1,5 +1,7 @@
-﻿using GateEngine.Application.Entities.Categories.Contracts;
+﻿using GateEngine.Application;
+using GateEngine.Application.Entities.Categories.Contracts;
 using GateEngine.Application.Entities.Categories.Contracts.Dtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GateEngine.API.Controllers.Categories;
@@ -22,6 +24,7 @@ public class CategoriesController : ControllerBase
     }
 
     [HttpGet("all")]
+    [Authorize(Roles =SystemRole.MedisAdmin)]
     public async Task<List<GetAllCategoriesDto>> GetAllCategories()
     {
         return await _categoryService.GetAll();

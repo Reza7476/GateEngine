@@ -46,7 +46,7 @@ public class RegisterInitialAdminHandler : IRegisterInitialAdminHandler
                 LastName = dto.LastName,
                 Mobile = dto.Mobile,
                 NationalId = dto.NationalId,
-                Password = dto.Password
+                Password = dto.Password,
             });
 
             if (!string.IsNullOrEmpty(userId))

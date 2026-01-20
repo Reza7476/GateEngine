@@ -23,6 +23,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
 
         builder.Property(_ => _.User_HashPassword).IsRequired(false);
 
+        builder.Property(_ => _.User_SaltPassword).IsRequired(false);
+
         builder.Property(_ => _.User_Email).IsRequired(false);
 
         builder.Property(_ => _.User_MIFAREId).IsRequired(false);
@@ -34,6 +36,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(_ => _.User_QRId).IsRequired(false);
 
         builder.Property(_ => _.User_LoginFailedCount);
+
+        builder.Property(_ => _.User_LockUntil).IsRequired(false);
 
         builder.Property(_ => _.CategoryId).IsRequired();
 

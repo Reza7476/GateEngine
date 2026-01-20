@@ -30,6 +30,8 @@ public class UserAppService : IUserService
         var userId = string.Empty;
         if (!await _repository.IsExistByNationalId(dto.NationalId))
         {
+            var saltPassword = Guid.NewGuid().ToString();
+            dto.Password = saltPassword + dto.Password;
             var hashPassword = _passwordHasher.GeneratePasswordAsync(dto.Password!);
 
             var user = new User()
@@ -43,7 +45,8 @@ public class UserAppService : IUserService
                 User_Email = dto.Email,
                 User_FatherName = dto.FatherName,
                 User_Mobile = dto.Mobile,
-                User_HashPassword = hashPassword
+                User_HashPassword = hashPassword,
+                User_SaltPassword = saltPassword
             };
             await _repository.AddAsync(user);
             await _unitOfWork.Complete();
